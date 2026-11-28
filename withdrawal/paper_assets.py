@@ -68,8 +68,8 @@ def pipeline(path):
     ax.set(xlim=(0,14), ylim=(0,4.1))
     ax.axis('off')
     blocks = [
-        (0.12,2.54,2.65,.91,'Colonoscopy frame\nand box', '#e9f1f8'),
-        (3.13,2.54,3.17,.91,'Frozen MedSAM\nimage, box, and mask stages', '#e9f1f8'),
+        (0.12,2.54,2.65,.91,'Input frame\nand box', '#e9f1f8'),
+        (3.13,2.54,3.17,.91,'Frozen MedSAM\nencoders and decoder', '#e9f1f8'),
         (6.73,2.54,3.10,.91,'Decoder cache\nfeatures and logits', '#e9f1f8'),
         (10.25,2.54,3.55,.91,'Residual head\n33 trainable coefficients', '#e0f0e8'),
         (0.12,.55,4.25,.97,'Standard and varied boxes\nImage augmentation control','#fff2da'),
