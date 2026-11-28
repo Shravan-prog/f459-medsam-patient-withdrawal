@@ -55,7 +55,7 @@ def contrasts_plot(summary, path):
         x, (lo,hi) = 100*row['mean'], [100*v for v in row['ci95']]
         ax.errorbar(x, y, xerr=[[x-lo],[hi-x]], fmt='o', color='#1f6387', capsize=3)
     ax.set(yticks=[0,1], yticklabels=names, ylim=(-.5,1.5), xlim=(-11,6),
-           xlabel='Varied boxes minus control (percentage points)')
+           xlabel='Difference (percentage points)')
     ax.tick_params(labelsize=7.5)
     ax.xaxis.label.set_size(7.5)
     ax.spines[['top','right']].set_visible(False)
@@ -69,16 +69,16 @@ def pipeline(path):
     ax.axis('off')
     blocks = [
         (0.12,2.54,2.65,.91,'Colonoscopy frame\nand box', '#e9f1f8'),
-        (3.13,2.54,3.17,.91,'MedSAM image and prompt\nencoders and mask decoder', '#e9f1f8'),
-        (6.73,2.54,3.10,.91,'Cached decoder features\nand base logits', '#e9f1f8'),
+        (3.13,2.54,3.17,.91,'Frozen MedSAM\nimage, box, and mask stages', '#e9f1f8'),
+        (6.73,2.54,3.10,.91,'Decoder cache\nfeatures and logits', '#e9f1f8'),
         (10.25,2.54,3.55,.91,'Residual head\n33 trainable coefficients', '#e0f0e8'),
-        (0.12,.55,4.25,.97,'Same patient frames\nStandard box | Varied boxes | Image changes','#fff2da'),
-        (4.87,.55,4.15,.97,'Original head | Five-step update\nExact patient-excluded refit','#e0f0e8'),
+        (0.12,.55,4.25,.97,'Standard and varied boxes\nImage augmentation control','#fff2da'),
+        (4.87,.55,4.15,.97,'Original or updated head\nvs. patient-excluded refit','#e0f0e8'),
         (9.55,.55,4.25,.97,'Paired loss comparison\nHeld-out Dice and IoU','#fff2da')]
     for x,y,w,h,label,color in blocks:
         ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.04,rounding_size=.14',
                                    linewidth=.8,edgecolor='#42627a',facecolor=color))
-        ax.text(x+w/2,y+h/2,label,ha='center',va='center',fontsize=8.1,color='#173046')
+        ax.text(x+w/2,y+h/2,label,ha='center',va='center',fontsize=7.6,color='#173046')
     for x0,x1,y in [(2.81,3.10,2.99),(6.33,6.70,2.99),(9.86,10.22,2.99),
                     (4.40,4.84,1.02),(9.06,9.52,1.02)]:
         ax.annotate('', (x1,y),(x0,y),arrowprops=dict(arrowstyle='->',color='#42627a',lw=1))
