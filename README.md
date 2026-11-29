@@ -59,6 +59,20 @@ in [aggregate summary](reference_results/summary.json) provides the submitted va
 Backend and library differences can change low precision features and rankings near ties.
 The original local head is included at `weights/original_adapter.npz`.
 
+### Reproduce from an existing feature cache
+
+From the repository root, pass an existing cache containing `manifest.json` and
+the feature records. Choose a new output directory. This one-line command
+recomputes and verifies the main results table from the cache:
+
+```sh
+python -m withdrawal.evaluate --cache data/withdrawal_cache --output outputs/cached_reproduction && python -m withdrawal.verify --cache data/withdrawal_cache outputs/cached_reproduction && python -m withdrawal.report outputs/cached_reproduction && cat outputs/cached_reproduction/RESULTS.md
+```
+
+This route uses the cached features and does not load MedSAM or need the raw
+dataset archives. Start with the preceding one-command workflow to create a
+cache from the official datasets and checkpoint.
+
 For a quick segmentation demonstration, choose a new image and a valid pixel box
 `x_min y_min x_max y_max` enclosing its polyp. The demo loads existing weights and saves
 an overlay.
@@ -67,3 +81,24 @@ an overlay.
 python -m withdrawal.demo --checkpoint /path/to/medsam_vit_b.pth \
   --image /path/to/image.jpg --box 80 60 250 210 --output outputs/demo.png
 ```
+
+### Live demo with the model preloaded
+
+Before the slot, activate the environment and run:
+
+```sh
+python -m withdrawal.demo --checkpoint /path/to/medsam_vit_b.pth --interactive
+```
+
+Wait for the ready message, then warm up with a practice image. Leave the same
+process open. During the slot, enter a new image, its pixel box and a fresh output
+path at the `medsam>` prompt:
+
+```text
+"/path/to/unseen image.jpg" 80 60 250 210 outputs/live-demo.png
+```
+
+Open the saved PNG to show the box and mask overlay. The process reuses the
+loaded MedSAM and residual weights. It performs inference only and needs no
+network access. Enter `quit` to exit. The demo shows segmentation given a box.
+Use the reproduced results table to explain the separate patient-withdrawal audit.
